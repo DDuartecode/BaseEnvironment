@@ -45,6 +45,6 @@
 
 **NOTE:** The services currently use the servers provided by the libraries. Soon I will add services using `nginx` or something similar.
 
-# Fluxo dos serviços #
+# Flow of Services #
 
 ![Diagrama](fluxo-pedidos.jpg)
