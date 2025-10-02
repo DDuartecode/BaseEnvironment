@@ -1,21 +1,21 @@
-# Ambiente base #
+# Base Environment #
 
-**OSB:** Na raiz do projeto contém uma collection do postman
+**OSB:** At the root of the project there is a Postman collection
 
-## Instalação ##
+## Installation ##
 
-- Primeiro é necessário clonar este repositório: **Obs** _recomento clonar dentro de uma pasta `projeto` por exmeplo_
+- First, you need to clone this repository: **Note** _I recommend cloning it inside a `project` folder, for example_
     
-    - Após clonar o ambiente base, execute os seguintes comandos para iniciar o ambiente: **Obs** __estes comandos consideram que você esteja na pasta onde clonou o projeto_
+    - After cloning the base environment, run the following commands to start the setup: **Note** _these commands assume you are in the folder where you cloned the project_
     ```sh
     cd ./BasicEnvironment
 
-    chmod +x ./scripts/ # Permição de execução para os scripts
+    chmod +x ./scripts/ # Execution permission for the scripts
 
-    ./scripts/start-environment.sh # Clona os as aplicações e inicia a configuração do ambiente
+    ./scripts/start-environment.sh # Clones the applications and starts the environment configuration
     ```
-    Com isso será iniciado a configuração do ambiente.
-    Na configuração do autenticador irá solicitar para rodar as migrates do passport com a seguinte mensagem
+    This will start the environment configuration.  
+    During the authenticator setup, it will ask you to run the passport migrations with the following message:
     ```
         INFO  Publishing [passport-migrations] assets.  
 
@@ -23,28 +23,27 @@
 
         Would you like to run all pending database migrations? (yes/no) [yes]
     ```
-    - digite `no`
-    - _as migrations serão executadas em seguida pelo script_
+    - type `no`  
+    - _the migrations will be executed afterwards by the script_
 
-- O o autenticador irá criar as chaves, privada e pública, você não terá estas chaves de início no projeto
+- The authenticator will generate the private and public keys. You won’t have these keys in the project at first.
     
-    - Para copiar a chave pública para os demais projetos que irão fazer o decode do token de autorização, basta executar o seguinte comando
+    - To copy the public key to the other projects that will decode the authorization token, simply run the following command:
     ```sh
     ./scripts/copy-key.sh
     ```
-    - **Obs:** _esta prática só está sendo utilizada por ser um ambiente de desenvolvimento_
-    - Após isso as chaves foram copiadas para os repositórios das aplicaões e também na pasta `Keys` na pasta atual `BasicEnvironment`
+    - **Note:** _this practice is only being used because this is a development environment_
+    - After this, the keys will be copied to the applications’ repositories and also to the `Keys` folder inside the current `BasicEnvironment` folder.
 
-- Agora basta remover o comentário dos commands no `docker-compose.yml`
-    - Eles vem por padrão comentados para que o scripts consigam executar as configurações
-    - Agora bastar executar:
+- Now, just uncomment the commands in the `docker-compose.yml`  
+    - They are commented out by default so the scripts can perform the configuration  
+    - Now just run:
     ```sh
     docker compose down
-    docker compose up #-d para rodar em segundo plano
+    docker compose up #-d to run in the background
     ```
 
-**OBS:** Os serviçoes no momento utilizam os server fornecidos pelas libs, em breve adicionarei serviçoes utilizando `ngnx` ou `semelhante
-
+**NOTE:** The services currently use the servers provided by the libraries. Soon I will add services using `nginx` or something similar.
 
 # Fluxo dos serviços #
 
